@@ -2,12 +2,13 @@
 :root {
   --fundo: #fbfbf8;
   --texto: #1b2420;
-  --principal: #12332b;   /* cor do topo e botões */
-  --destaque: #c8963e;    /* detalhes e preços */
-  --linha: #dcdcd4;
+  --principal: #12332b;
+  --destaque: #c8963e;
+  --linha: #e2dde0;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 
 body {
   font-family: "Archivo", system-ui, sans-serif;
@@ -16,54 +17,128 @@ body {
   line-height: 1.6;
 }
 
-.hero {
-  background: var(--principal);
-  color: #fff;
-  padding: 5rem 1.5rem 4rem;
-  text-align: left;
+/* MENU FIXO */
+.menu {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .7rem 1.25rem;
+  background: rgba(18, 51, 43, .94);
+  backdrop-filter: blur(6px);
 }
-.hero h1 { font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 800; line-height: 1.05; max-width: 14ch; }
-.hero p { margin: 1rem 0 2rem; max-width: 40ch; font-size: 1.1rem; opacity: .9; }
+.menu a { color: #fff; text-decoration: none; }
+.marca { font-weight: 800; }
+.links { display: none; gap: 1.5rem; }
+.links a { font-size: .95rem; opacity: .9; }
+.links a:hover { opacity: 1; text-decoration: underline; }
+
+/* TOPO COM FOTO */
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 6rem 1.5rem 3rem;
+  background:
+    linear-gradient(to top, rgba(8, 24, 20, .85), rgba(8, 24, 20, .25)),
+    url("img/hero.jpg") center / cover no-repeat;
+  color: #fff;
+}
+.hero-texto { max-width: 34rem; }
+.hero h1 { font-size: clamp(2.3rem, 8vw, 4rem); font-weight: 800; line-height: 1.05; }
+.hero p { margin: 1rem 0 1.8rem; font-size: 1.1rem; }
+.hero .nota { margin: 1.2rem 0 0; font-size: .9rem; opacity: .85; }
 
 .btn {
   display: inline-block;
   background: var(--destaque);
-  color: var(--principal);
+  color: #12332b;
   font-weight: 600;
   padding: .9rem 1.6rem;
   border-radius: 6px;
   text-decoration: none;
 }
-.btn:hover { filter: brightness(1.08); }
+.btn:hover { filter: brightness(1.1); }
+.btn.pequeno { padding: .5rem 1.1rem; font-size: .95rem; }
 
-main { max-width: 640px; margin: 0 auto; padding: 1rem 1.5rem 5rem; }
-section { padding: 2.5rem 0 0; }
-h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+/* CONTEÚDO */
+main { max-width: 760px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+section { padding: 3rem 0 0; }
+h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 1.2rem; }
 
 .precos { list-style: none; }
 .precos li {
   display: flex;
   justify-content: space-between;
-  padding: .8rem 0;
+  padding: .85rem 0;
   border-bottom: 1px solid var(--linha);
 }
 .precos strong { color: var(--destaque); }
 
-.link { color: var(--principal); font-weight: 600; }
+/* GALERIA */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .5rem;
+}
+.galeria img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--linha);
+}
+.galeria img:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+
+/* DEPOIMENTOS */
+blockquote {
+  border-left: 4px solid var(--destaque);
+  padding: .2rem 0 .2rem 1rem;
+  margin-bottom: 1.4rem;
+  font-size: 1.05rem;
+}
+cite { display: block; margin-top: .3rem; font-size: .9rem; font-style: normal; font-weight: 600; opacity: .75; }
+
+.endereco { margin: 1rem 0; }
+.link { color: var(--principal); font-weight: 600; line-height: 2; }
 
 footer { text-align: center; padding: 2rem 1rem 6rem; font-size: .85rem; opacity: .7; }
 
-.zap {
+/* BOTÕES FIXOS (Instagram em cima, WhatsApp embaixo) */
+.flutuantes {
   position: fixed;
   right: 1rem;
   bottom: 1rem;
-  background: #25d366;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .6rem;
+  z-index: 10;
+}
+.flutuantes a {
   color: #fff;
   font-weight: 600;
-  padding: .8rem 1.2rem;
+  font-size: .95rem;
+  padding: .7rem 1.1rem;
   border-radius: 999px;
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
 }
+.zap { background: #25d366; }
+.insta { background: #c13584; }
 
 a:focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
+
+/* TELAS MAIORES */
+@media (min-width: 720px) {
+  .links { display: flex; }
+  .galeria { grid-template-columns: repeat(3, 1fr); }
+  .galeria img:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

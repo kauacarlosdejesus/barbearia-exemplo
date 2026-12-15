@@ -7,41 +7,86 @@
   <meta name="description" content="Corte, barba e sobrancelha. Agende pelo WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- TROQUE: nome do negócio e frase principal -->
-  <header class="hero">
-    <h1>Barbearia Exemplo</h1>
-    <p>Corte e barba feitos com hora marcada, no centro de Suzano.</p>
+  <!-- MENU FIXO -->
+  <nav class="menu">
+    <a class="marca" href="#topo">Barbearia Exemplo</a>
+    <div class="links">
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Trabalhos</a>
+      <a href="#contato">Contato</a>
+    </div>
     <!-- TROQUE: 5511999999999 = 55 + DDD + número do cliente -->
-    <a class="btn" href="https://wa.me/5511999999999?text=Oi!%20Quero%20agendar%20um%20horário.">Agendar pelo WhatsApp</a>
+    <a class="btn pequeno" href="https://wa.me/5511999999999?text=Oi!%20Quero%20agendar%20um%20horário.">Agendar</a>
+  </nav>
+
+  <!-- TOPO COM FOTO: troque o arquivo img/hero.jpg pela foto do cliente -->
+  <header class="hero" id="topo">
+    <div class="hero-texto">
+      <h1>Corte e barba com hora marcada.</h1>
+      <p>Atendimento sem fila no centro de Suzano, do corte clássico à barba completa.</p>
+      <a class="btn" href="https://wa.me/5511999999999?text=Oi!%20Quero%20agendar%20um%20horário.">Agendar pelo WhatsApp</a>
+      <!-- TROQUE: nota e quantidade reais do Google -->
+      <p class="nota">Nota 4,9 no Google, mais de 200 avaliações</p>
+    </div>
   </header>
 
   <main>
-    <!-- TROQUE: serviços e preços -->
+    <!-- SERVIÇOS: troque nomes e preços -->
     <section id="servicos">
-      <h2>Serviços</h2>
+      <h2>Serviços e preços</h2>
       <ul class="precos">
         <li><span>Corte masculino</span><strong>R$ 40</strong></li>
         <li><span>Barba</span><strong>R$ 30</strong></li>
         <li><span>Corte + barba</span><strong>R$ 60</strong></li>
         <li><span>Sobrancelha</span><strong>R$ 15</strong></li>
+        <li><span>Pigmentação</span><strong>R$ 25</strong></li>
       </ul>
     </section>
 
-    <!-- TROQUE: horários -->
-    <section id="horarios">
-      <h2>Horários</h2>
-      <p>Terça a sexta, das 9h às 19h<br>Sábado, das 9h às 17h<br>Domingo e segunda: fechado</p>
+    <!-- GALERIA: substitua img/g1.jpg ... g6.jpg pelas fotos do cliente (mesmo nome) -->
+    <section id="galeria">
+      <h2>Nossos trabalhos</h2>
+      <div class="galeria">
+        <img src="img/g1.jpg" alt="Corte degradê realizado na barbearia" loading="lazy">
+        <img src="img/g2.jpg" alt="Barba alinhada na navalha" loading="lazy">
+        <img src="img/g3.jpg" alt="Corte social com acabamento" loading="lazy">
+        <img src="img/g4.jpg" alt="Corte e barba completos" loading="lazy">
+        <img src="img/g5.jpg" alt="Sobrancelha e finalização" loading="lazy">
+        <img src="img/g6.jpg" alt="Ambiente da barbearia" loading="lazy">
+      </div>
     </section>
 
-    <!-- TROQUE: endereço e link do Google Maps -->
-    <section id="local">
-      <h2>Onde estamos</h2>
-      <p>Rua Exemplo, 123 – Centro, Suzano – SP</p>
-      <a class="link" href="https://www.google.com/maps/search/?api=1&query=Suzano+SP">Abrir no Google Maps</a>
+    <!-- DEPOIMENTOS: troque pelos reais (peça ao cliente ou use avaliações do Google) -->
+    <section id="depoimentos">
+      <h2>O que os clientes dizem</h2>
+      <blockquote>
+        Saí com o corte exatamente como pedi. Atendimento muito atencioso.
+        <cite>Rafael M.</cite>
+      </blockquote>
+      <blockquote>
+        Pontual, ambiente limpo e a barba fica perfeita. Já indiquei para os amigos.
+        <cite>Bruno T.</cite>
+      </blockquote>
+      <blockquote>
+        Agendei pelo WhatsApp em um minuto e fui atendido no horário.
+        <cite>Lucas A.</cite>
+      </blockquote>
+    </section>
+
+    <!-- CONTATO: horários, endereço, Instagram e mapa -->
+    <section id="contato">
+      <h2>Horários e endereço</h2>
+      <p>Terça a sexta, das 9h às 20h<br>Sábado, das 9h às 17h<br>Domingo e segunda: fechado</p>
+      <p class="endereco">Rua Exemplo, 123 – Centro, Suzano – SP</p>
+      <p>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query=Suzano+SP">Abrir no Google Maps</a><br>
+        <a class="link" href="https://instagram.com/seuperfil">Ver nosso Instagram</a>
+      </p>
     </section>
   </main>
 
@@ -49,8 +94,11 @@
     <p>© 2026 Barbearia Exemplo</p>
   </footer>
 
-  <!-- Botão fixo do WhatsApp (TROQUE o número aqui também) -->
-  <a class="zap" href="https://wa.me/5511999999999" aria-label="Chamar no WhatsApp">WhatsApp</a>
+  <!-- BOTÕES FIXOS: TROQUE o número do WhatsApp e o @ do Instagram -->
+  <div class="flutuantes">
+    <a class="insta" href="https://instagram.com/seuperfil" aria-label="Ver Instagram">Instagram</a>
+    <a class="zap" href="https://wa.me/5511999999999" aria-label="Chamar no WhatsApp">WhatsApp</a>
+  </div>
 
 </body>
 </html>
